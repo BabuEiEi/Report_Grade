@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ระบบบันทึกและประกาศผลการประเมินรายหน่วยการเรียนรู้</title>
+    <meta
+      name="description"
+      content="หน้าเริ่มต้นสำหรับตรวจความพร้อมของ Firebase Hosting และ Firebase SDK ใน Phase 1"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/shared/css/tailwind.output.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body class="relative overflow-x-hidden">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(14,165,233,0.28),_transparent_42%),linear-gradient(160deg,#020617_0%,#0f172a_50%,#1e293b_100%)]"></div>
+
+    <main class="mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
+      <section class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <article class="panel-card flex flex-col gap-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-3">
+              <span class="status-chip border-brand-100/40 bg-brand-100/10 text-brand-50">Phase 1 พร้อมเริ่มต้น</span>
+              <div class="space-y-2">
+                <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  ระบบบันทึกและประกาศผลการประเมินรายหน่วยการเรียนรู้
+                </h1>
+                <p class="max-w-2xl text-base text-slate-200 sm:text-lg">
+                  หน้านี้ใช้ตรวจความพร้อมของ Firebase Hosting, Tailwind CSS และ Firebase SDK ตามขอบเขตของ Phase 1
+                </p>
+              </div>
+            </div>
+            <button
+              id="checkConnectionButton"
+              type="button"
+              class="inline-flex items-center justify-center rounded-2xl bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-100"
+            >
+              ตรวจการเชื่อมต่อ Firebase
+            </button>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+              <p class="text-sm text-slate-300">Firebase Hosting</p>
+              <p id="hostingStatus" class="mt-2 text-xl font-semibold text-white">พร้อมใช้งาน</p>
+              <p class="mt-2 text-sm text-slate-400">ถ้าหน้านี้แสดงได้ แปลว่า Hosting ส่ง static asset สำเร็จแล้ว</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+              <p class="text-sm text-slate-300">Tailwind CSS</p>
+              <p id="tailwindStatus" class="mt-2 text-xl font-semibold text-white">โหลดสไตล์แล้ว</p>
+              <p class="mt-2 text-sm text-slate-400">ใช้ build pipeline จากไฟล์ต้นทางในโฟลเดอร์ src โดยไม่แก้ output ตรง ๆ</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+              <p class="text-sm text-slate-300">Firebase SDK</p>
+              <p id="firebaseStatus" class="mt-2 text-xl font-semibold text-amber-300">รอตรวจสอบ</p>
+              <p id="firebaseMessage" class="mt-2 text-sm text-slate-400">กดปุ่มเพื่อตรวจการตั้งค่า Web Config และการเริ่มต้น service พื้นฐาน</p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 rounded-3xl border border-white/10 bg-slate-950/30 p-5 md:grid-cols-2">
+            <section class="space-y-3">
+              <h2 class="text-lg font-semibold text-white">สิ่งที่ Phase 1 ตั้งค่าไว้แล้ว</h2>
+              <ul class="space-y-2 text-sm text-slate-200">
+                <li>Firebase Hosting root ชี้ที่โฟลเดอร์ <strong>public</strong></li>
+                <li>Firestore Rules และ Storage Rules ใช้ default deny ทั้งหมด</li>
+                <li>เตรียมโครง build CSS และสคริปต์ deploy สำหรับ dev/prod</li>
+              </ul>
+            </section>
+            <section class="space-y-3">
+              <h2 class="text-lg font-semibold text-white">สิ่งที่ผู้ดูแลต้องกรอกก่อน deploy จริง</h2>
+              <ul class="space-y-2 text-sm text-slate-200">
+                <li>แทนที่ค่า Firebase Web Config ในไฟล์ <strong>shared/js/firebase-config.js</strong></li>
+                <li>สร้าง Firebase Project ชื่อ <strong>report-grade-dev</strong> และ <strong>report-grade-prod</strong></li>
+                <li>ตั้งค่า Script Properties สำหรับ Apps Script และ Script ID ของแต่ละ environment</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+
+        <aside class="panel-card flex flex-col gap-4">
+          <div>
+            <p class="text-sm uppercase tracking-[0.3em] text-brand-100/80">Deployment Notes</p>
+            <h2 class="mt-2 text-2xl font-semibold text-white">เช็กลิสต์ก่อนขึ้นระบบ</h2>
+          </div>
+          <ol class="space-y-3 text-sm text-slate-200">
+            <li class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">ติดตั้ง dependency ด้วยคำสั่ง <strong>npm install</strong></li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">สร้างไฟล์ CSS ด้วยคำสั่ง <strong>npm run build:css</strong></li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">เติมค่า Firebase Web Config และตั้งค่า project alias ให้ตรงของจริง</li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">รันสคริปต์ <strong>./scripts/deploy.sh dev</strong> หรือ <strong>./scripts/deploy.sh prod</strong></li>
+          </ol>
+          <div class="rounded-2xl border border-dashed border-white/20 bg-white/5 p-4 text-sm text-slate-300">
+            ทุกข้อความแจ้งผลบนหน้านี้ใช้ SweetAlert2 เพื่อให้สอดคล้องกับมาตรฐาน UI ของระบบตั้งแต่ Phase แรก
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module">
+      import {
+        checkFirebaseInitialization,
+        getFirebaseConfigurationSummary
+      } from '/shared/js/firebase-config.js';
+
+      const hostingStatus = document.querySelector('#hostingStatus');
+      const tailwindStatus = document.querySelector('#tailwindStatus');
+      const firebaseStatus = document.querySelector('#firebaseStatus');
+      const firebaseMessage = document.querySelector('#firebaseMessage');
+      const checkConnectionButton = document.querySelector('#checkConnectionButton');
+
+      hostingStatus.textContent = 'พร้อมใช้งาน';
+      tailwindStatus.textContent = 'โหลดสไตล์แล้ว';
+
+      function updateFirebaseStatus(result) {
+        firebaseStatus.textContent = result.ok ? 'เริ่มต้นสำเร็จ' : 'ต้องตั้งค่าเพิ่มเติม';
+        firebaseStatus.className = result.ok
+          ? 'mt-2 text-xl font-semibold text-emerald-300'
+          : 'mt-2 text-xl font-semibold text-amber-300';
+        firebaseMessage.textContent = result.message;
+      }
+
+      async function runFirebaseCheck(showPopup) {
+        const summary = getFirebaseConfigurationSummary();
+        const result = await checkFirebaseInitialization();
+
+        updateFirebaseStatus(result);
+
+        if (!showPopup) {
+          return;
+        }
+
+        if (result.ok) {
+          // ใช้ SweetAlert2 แสดงผลสำเร็จทุกครั้ง เพื่อคงมาตรฐานการแจ้งเตือนของระบบ
+          await Swal.fire({
+            icon: 'success',
+            title: 'เริ่มต้น Firebase SDK สำเร็จ',
+            html: `เปิดใช้งานบริการ: <strong>${result.enabledServices.join(', ')}</strong><br>Project ID: <strong>${summary.projectId}</strong>`,
+            confirmButtonText: 'รับทราบ',
+            confirmButtonColor: '#0284c7'
+          });
+          return;
+        }
+
+        await Swal.fire({
+          icon: 'warning',
+          title: 'ยังตั้งค่า Firebase ไม่ครบ',
+          text: result.message,
+          confirmButtonText: 'รับทราบ',
+          confirmButtonColor: '#f97316'
+        });
+      }
+
+      checkConnectionButton.addEventListener('click', async () => {
+        checkConnectionButton.disabled = true;
+        checkConnectionButton.classList.add('cursor-not-allowed', 'opacity-70');
+
+        try {
+          await runFirebaseCheck(true);
+        } catch (error) {
+          updateFirebaseStatus({
+            ok: false,
+            message: error.message || 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุระหว่างตรวจการเชื่อมต่อ'
+          });
+
+          await Swal.fire({
+            icon: 'error',
+            title: 'ตรวจการเชื่อมต่อไม่สำเร็จ',
+            text: error.message || 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ',
+            confirmButtonText: 'ปิด',
+            confirmButtonColor: '#dc2626'
+          });
+        } finally {
+          checkConnectionButton.disabled = false;
+          checkConnectionButton.classList.remove('cursor-not-allowed', 'opacity-70');
+        }
+      });
+
+      // ตรวจเบื้องต้นทันทีหลังหน้าโหลด เพื่อบอกสถานะว่า config ถูกแทนค่าแล้วหรือยังโดยไม่บังคับ popup
+      runFirebaseCheck(false);
+    </script>
+  </body>
+</html>

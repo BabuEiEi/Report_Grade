@@ -1,0 +1,10 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Phase 1 ปิดทุกการเข้าถึง Storage ไว้ก่อน แล้วค่อยเปิดเป็นรายกรณีเมื่อมี use case จริงใน Phase 3
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

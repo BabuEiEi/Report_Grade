@@ -1,0 +1,12 @@
+# ไฟล์ dependency และ build output ของ frontend
+node_modules/
+public/shared/css/tailwind.output.css
+
+# ไฟล์ build/deploy ชั่วคราวของ Firebase และระบบปฏิบัติการ
+.firebase/
+.DS_Store
+
+# ข้อมูลลับที่ห้ามขึ้น repo
+service-account*.json
+*.key.json
+apps-script/.clasp.local.json

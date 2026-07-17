@@ -72,6 +72,13 @@ Dependency สำคัญ: **Security Rules ต้องอัปเดตพ�
 - `scripts/deploy.sh`
 - `.gitignore` (กัน service-account key, node_modules, build output)
 
+**สถานะล่าสุด (อัปเดต 2026-07-17)**
+- [x] สร้าง scaffold ฝั่ง repo ครบสำหรับ Firebase Hosting, Firestore/Storage Rules, Tailwind build pipeline และ Apps Script เริ่มต้น
+- [x] สร้างหน้า placeholder ภาษาไทยแบบ responsive พร้อม SweetAlert2 และจุดตรวจ Firebase SDK เบื้องต้น
+- [x] สร้าง GAS helper สำหรับอ่าน Script Properties และทดสอบ Firestore REST ผ่าน service account
+- [x] ตรวจ local แล้วว่า `npm install`, `npm run build:css` และ `bash -n scripts/deploy.sh` ผ่าน
+- [ ] ยังต้องสร้าง Firebase project จริง, เปิด service, ตั้งค่า Script Properties/`scriptId`, และรัน deploy/manual verification บน environment จริง
+
 **Definition of Done**
 - [ ] `firebase deploy --only hosting` สำเร็จ เห็นหน้า placeholder บน `*.web.app`
 - [ ] `firebase deploy --only firestore:rules` สำเร็จด้วย rule default-deny-all

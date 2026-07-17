@@ -1,0 +1,6 @@
+{
+    "projects": {
+        "dev": "report-grade-dev",
+        "prod": "report-grade-prod"
+    }
+}
